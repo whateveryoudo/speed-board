@@ -1,414 +1,387 @@
 // 对齐 speed-editor 与 speed-sheet 工具栏按钮统一样式
-.shadow-btn-wrapper {
-  padding: 5px;
-  display: inline-flex;
-  height: 32px;
-  min-width: 32px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--ant-border-radius, 6px);
-  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
-  font-size: 16px;
-  cursor: pointer;
-  transition: all var(--ant-motion-duration-mid, 0.2s);
-  border: none;
-  background: transparent;
-
-  &:hover {
-    background-color: var(--ant-color-fill-secondary, rgba(0, 0, 0, 0.06));
-    color: var(--ant-color-primary, #1677ff);
-  }
-
-  &.is-active {
-    background-color: var(--ant-color-primary-bg, #e6f4ff);
-    color: var(--ant-color-primary, #1677ff);
-  }
-
-  &.disabled,
-  &:disabled {
-    cursor: not-allowed;
-    color: var(--ant-color-text-quaternary, #bfbfbf) !important;
-    background: transparent !important;
-  }
-
-  .anticon {
-    font-size: 16px;
-  }
-}
-
-// 浮动胶囊容器与弹窗外壳
-.board-floating-capsule {
-  display: flex;
-  background: var(--speed-board-toolbar-bg, rgba(255, 255, 255, 0.94));
-  backdrop-filter: blur(8px);
-  border-radius: var(--ant-border-radius-lg, 8px);
-  box-shadow: var(--ant-box-shadow-secondary, 0 4px 16px rgba(0, 0, 0, 0.08));
-  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
-  padding: 4px;
-}
-
-// 左侧工具条二级悬浮胶囊 Popover 样式 (1:1 语雀白板风格)
-.tool-sub-capsule-popover {
-  .ant-popover-inner {
-    background: var(--speed-board-toolbar-bg, rgba(255, 255, 255, 0.94));
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
-    box-shadow: var(--ant-box-shadow-secondary, 0 4px 16px rgba(0, 0, 0, 0.08));
-    padding: 6px !important;
-    border-radius: 8px !important;
-  }
-}
-
-// 1:1 语雀白板图元变换框与旋转触发手柄 (X6 Transform Widget & Selection)
 .speed-board {
-  // 彻底隐藏 X6 Selection 插件默认的多选外层大边框（1:1 语雀白板多选无外层大框，只保留各个图元各自的选框）
-  .x6-widget-selection-inner {
-    display: none !important;
-  }
+  .shadow-btn-wrapper {
+    padding: 5px;
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ant-border-radius, 6px);
+    color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+    font-size: 16px;
+    cursor: pointer;
+    transition: all var(--ant-motion-duration-mid, 0.2s);
+    border: none;
+    background: transparent;
 
-  // 单选时隐藏 Selection 插件的图元选框，仅由 Transform 插件展示带手柄的框（彻底消除双重重叠框）
-  &.is-single-selected .x6-widget-selection-box,
-  .is-single-selected .x6-widget-selection-box {
-    display: none !important;
-  }
-
-  // 多选时展示每个图元的蓝色外选框 (1:1 语雀白板多选效果，对齐各图元尺寸与位置，彻底清除 X6 内置 -4px margin 偏移)
-  .x6-widget-selection-box {
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    border: 1.5px solid var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  // 鼠标拖拽拉出的框选区域 (Rubberband)
-  .x6-widget-selection-rubberband {
-    border: 1px dashed var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
-    background-color: var(--speed-board-selection-bg, rgba(22, 119, 255, 0.08)) !important;
-  }
-
-  // 多选状态下：彻底隐藏所有 Transform 变换框及手柄（避免多选时残留单个图元的缩放圆点与旋转手柄，1:1 对齐语雀）
-  &.is-multiple-selected .x6-widget-transform {
-    display: none !important;
-  }
-
-  .x6-widget-transform {
-    pointer-events: none !important;
-    border: 1.5px solid var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-
-    // 覆盖默认 X6 黑色边框与背景
-    & > div {
-      border-color: var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
+    &:hover {
+      background-color: var(--ant-color-fill-secondary, rgba(0, 0, 0, 0.06));
+      color: var(--ant-color-primary, #1677ff);
     }
 
-    // 四角缩放圆形手柄
-    .x6-widget-transform-resize {
-      pointer-events: auto !important;
-      width: 8px !important;
-      height: 8px !important;
-      border-radius: 50% !important;
-      background-color: var(--speed-board-bg, #ffffff) !important;
-      border: 1.5px solid var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
-      transition: none !important;
+    &.is-active {
+      background-color: var(--ant-color-primary-bg, #e6f4ff);
+      color: var(--ant-color-primary, #1677ff);
+    }
 
-      &:hover {
-        transform: scale(1.3) !important;
-        background-color: var(--speed-board-primary-bg, var(--ant-color-primary-bg, #e6f4ff)) !important;
+    &.disabled,
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--ant-color-text-quaternary, #bfbfbf) !important;
+      background: transparent !important;
+    }
+
+    .anticon {
+      font-size: 16px;
+    }
+  }
+
+  // 浮动胶囊容器与弹窗外壳
+  .board-floating-capsule {
+    display: flex;
+    background: var(--speed-board-toolbar-bg, rgba(255, 255, 255, 0.94));
+    backdrop-filter: blur(8px);
+    border-radius: var(--ant-border-radius-lg, 8px);
+    box-shadow: var(--ant-box-shadow-secondary, 0 4px 16px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+    padding: 4px;
+  }
+
+  // 左侧工具条二级悬浮胶囊 Popover 样式 (1:1 语雀白板风格，与 overlay-class-name="speed-board tool-sub-capsule-popover" 配合)
+  &.tool-sub-capsule-popover {
+    .ant-popover-inner {
+      background: var(--speed-board-toolbar-bg, rgba(255, 255, 255, 0.94));
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+      box-shadow: var(
+        --ant-box-shadow-secondary,
+        0 4px 16px rgba(0, 0, 0, 0.08)
+      );
+      padding: 6px !important;
+      border-radius: 8px !important;
+    }
+  }
+
+  // 1:1 语雀白板图元变换框与旋转触发手柄 (X6 Transform Widget & Selection)
+  // 彻底隐藏 X6 Selection 插件默认的多选外层大边框（1:1 语雀白板多选无外层大框，只保留各个图元各自的选框）
+  .x6-widget-selection-inner {
+      display: none !important;
+    }
+
+    // 单选时隐藏 Selection 插件的图元选框，仅由 Transform 插件展示带手柄的框（彻底消除双重重叠框）
+    &.is-single-selected .x6-widget-selection-box,
+    .is-single-selected .x6-widget-selection-box {
+      display: none !important;
+    }
+
+    // 多选时展示每个图元的蓝色外选框 (1:1 语雀白板多选效果，对齐各图元尺寸与位置，彻底清除 X6 内置 -4px margin 偏移)
+    .x6-widget-selection-box {
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+      border: 1.5px solid
+        var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    // 鼠标拖拽拉出的框选区域 (Rubberband)
+    .x6-widget-selection-rubberband {
+      border: 1px dashed
+        var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
+      background-color: var(
+        --speed-board-selection-bg,
+        rgba(22, 119, 255, 0.08)
+      ) !important;
+    }
+
+    // 多选状态下：彻底隐藏所有 Transform 变换框及手柄（避免多选时残留单个图元的缩放圆点与旋转手柄，1:1 对齐语雀）
+    &.is-multiple-selected .x6-widget-transform {
+      display: none !important;
+    }
+
+    .x6-widget-transform {
+      pointer-events: none !important;
+      border: 1.5px solid
+        var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+
+      // 覆盖默认 X6 黑色边框与背景
+      & > div {
+        border-color: var(
+          --speed-board-selection,
+          var(--ant-color-primary, #1677ff)
+        ) !important;
       }
 
-      &[data-position='top-left'] {
-        top: -4px !important;
-        left: -4px !important;
-      }
-
-      &[data-position='top-right'] {
-        top: -4px !important;
-        right: -4px !important;
-      }
-
-      &[data-position='bottom-left'] {
-        bottom: -4px !important;
-        left: -4px !important;
-      }
-
-      &[data-position='bottom-right'] {
-        bottom: -4px !important;
-        right: -4px !important;
-      }
-
-      // 边框整条线隐形缩放热区（线上不加任何视觉标记，保持极简清爽；鼠标移到边线上直接显示缩放光标并支持拖拽改宽高）
-      &[data-position='top'],
-      &[data-position='bottom'],
-      &[data-position='left'],
-      &[data-position='right'] {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
+      // 四角缩放圆形手柄
+      .x6-widget-transform-resize {
+        pointer-events: auto !important;
+        width: 8px !important;
+        height: 8px !important;
+        border-radius: 50% !important;
+        background-color: var(--speed-board-bg, #ffffff) !important;
+        border: 1.5px solid
+          var(--speed-board-selection, var(--ant-color-primary, #1677ff)) !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
         transition: none !important;
 
         &:hover {
+          transform: scale(1.3) !important;
+          background-color: var(
+            --speed-board-primary-bg,
+            var(--ant-color-primary-bg, #e6f4ff)
+          ) !important;
+        }
+
+        &[data-position="top-left"] {
+          top: -4px !important;
+          left: -4px !important;
+        }
+
+        &[data-position="top-right"] {
+          top: -4px !important;
+          right: -4px !important;
+        }
+
+        &[data-position="bottom-left"] {
+          bottom: -4px !important;
+          left: -4px !important;
+        }
+
+        &[data-position="bottom-right"] {
+          bottom: -4px !important;
+          right: -4px !important;
+        }
+
+        // 边框整条线隐形缩放热区（线上不加任何视觉标记，保持极简清爽；鼠标移到边线上直接显示缩放光标并支持拖拽改宽高）
+        &[data-position="top"],
+        &[data-position="bottom"],
+        &[data-position="left"],
+        &[data-position="right"] {
           background: transparent !important;
-          transform: none !important;
+          border: none !important;
+          box-shadow: none !important;
+          transition: none !important;
+
+          &:hover {
+            background: transparent !important;
+            transform: none !important;
+          }
+        }
+
+        &[data-position="top"] {
+          top: -5px !important;
+          left: 8px !important;
+          right: 8px !important;
+          width: auto !important;
+          height: 10px !important;
+          margin: 0 !important;
+          cursor: ns-resize;
+        }
+
+        &[data-position="bottom"] {
+          bottom: -5px !important;
+          left: 8px !important;
+          right: 8px !important;
+          width: auto !important;
+          height: 10px !important;
+          margin: 0 !important;
+          cursor: ns-resize;
+        }
+
+        &[data-position="left"] {
+          left: -5px !important;
+          top: 8px !important;
+          bottom: 8px !important;
+          width: 10px !important;
+          height: auto !important;
+          margin: 0 !important;
+          cursor: ew-resize;
+        }
+
+        &[data-position="right"] {
+          right: -5px !important;
+          top: 8px !important;
+          bottom: 8px !important;
+          width: 10px !important;
+          height: auto !important;
+          margin: 0 !important;
+          cursor: ew-resize;
         }
       }
 
-      &[data-position='top'] {
-        top: -5px !important;
-        left: 8px !important;
-        right: 8px !important;
-        width: auto !important;
-        height: 10px !important;
-        margin: 0 !important;
-        cursor: ns-resize;
+      // 默认彻底隐藏 X6 自带的旋转圆点与手柄，杜绝任何意外黑圈泄露
+      .x6-widget-transform-rotate {
+        display: none !important;
       }
 
-      &[data-position='bottom'] {
-        bottom: -5px !important;
-        left: 8px !important;
-        right: 8px !important;
-        width: auto !important;
-        height: 10px !important;
-        margin: 0 !important;
-        cursor: ns-resize;
-      }
-
-      &[data-position='left'] {
-        left: -5px !important;
-        top: 8px !important;
-        bottom: 8px !important;
-        width: 10px !important;
-        height: auto !important;
-        margin: 0 !important;
-        cursor: ew-resize;
-      }
-
-      &[data-position='right'] {
-        right: -5px !important;
-        top: 8px !important;
-        bottom: 8px !important;
-        width: 10px !important;
-        height: auto !important;
-        margin: 0 !important;
-        cursor: ew-resize;
+      &.no-rotate .x6-widget-transform-rotate {
+        display: none !important;
       }
     }
 
-    // 默认彻底隐藏 X6 自带的旋转圆点与手柄，杜绝任何意外黑圈泄露
+    // 默认彻底隐藏所有旋转圆点与手柄
     .x6-widget-transform-rotate {
       display: none !important;
     }
 
-    &.no-rotate .x6-widget-transform-rotate {
-      display: none !important;
+    // 仅在单选普通图形（非文本、非思维导图、未进入就地打字编辑）时，在左下角展示语雀风格的旋转图标
+    &.is-shape-selected.is-single-selected:not(.is-text-selected):not(
+        .is-mindmap-selected
+      ):not(.is-inline-editing) {
+      .x6-widget-transform:not(.no-rotate) .x6-widget-transform-rotate {
+        display: block !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: -24px !important;
+        left: -24px !important;
+        width: 18px !important;
+        height: 18px !important;
+        pointer-events: auto !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+        background-image: url("../assets/images/rotate.svg") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 16px 16px !important;
+      }
     }
-  }
 
-  // 默认彻底隐藏所有旋转圆点与手柄
-  .x6-widget-transform-rotate {
-    display: none !important;
-  }
+    // 思维导图节点选中态：仅保留蓝色选区边框，不显示任何杂点/缩放圆圈/旋转手柄 (1:1 语雀白板外观)
+    &.is-mindmap-selected {
+      .x6-widget-transform {
+        border: 1.5px solid #1677ff !important;
+        border-radius: 6px !important;
 
-  // 仅在单选普通图形（非文本、非思维导图、未进入就地打字编辑）时，在左下角展示语雀风格的旋转图标
-  &.is-shape-selected.is-single-selected:not(.is-text-selected):not(.is-mindmap-selected):not(.is-inline-editing) {
-    .x6-widget-transform:not(.no-rotate) .x6-widget-transform-rotate {
-      display: block !important;
-      top: auto !important;
-      right: auto !important;
-      bottom: -24px !important;
-      left: -24px !important;
-      width: 18px !important;
-      height: 18px !important;
-      pointer-events: auto !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      background-color: transparent !important;
-      background-image: url('../assets/images/rotate.svg') !important;
-      background-repeat: no-repeat !important;
-      background-position: center !important;
-      background-size: 16px 16px !important;
+        .x6-widget-transform-resize {
+          display: none !important;
+        }
+        .x6-widget-transform-rotate {
+          display: none !important;
+        }
+      }
+
+      // 胶囊形状选框：与胶囊节点完美贴合，彻底消除四角间隙
+      &.is-mindmap-capsule .x6-widget-transform {
+        border-radius: 9999px !important;
+      }
+
+      // 矩形形状选框：根节点 8px，分支子节点 6px
+      &.is-mindmap-rect.is-mindmap-root .x6-widget-transform {
+        border-radius: 8px !important;
+      }
+      &.is-mindmap-rect:not(.is-mindmap-root) .x6-widget-transform {
+        border-radius: 6px !important;
+      }
+
+      // 纯文本形状选框
+      &.is-mindmap-none .x6-widget-transform {
+        border-radius: 4px !important;
+      }
     }
-  }
 
-  // 思维导图节点选中态：仅保留蓝色选区边框，不显示任何杂点/缩放圆圈/旋转手柄 (1:1 语雀白板外观)
-  &.is-mindmap-selected {
-    .x6-widget-transform {
-      border: 1.5px solid #1677ff !important;
-      border-radius: 6px !important;
-
+    // 编辑态中：保留蓝色选中边框，仅隐藏缩放手柄与旋转手柄，确保输入文字过程中选中效果不丢失
+    &.is-inline-editing,
+    .is-text-editing {
       .x6-widget-transform-resize {
         display: none !important;
       }
       .x6-widget-transform-rotate {
         display: none !important;
       }
-    }
-
-    // 胶囊形状选框：与胶囊节点完美贴合，彻底消除四角间隙
-    &.is-mindmap-capsule .x6-widget-transform {
-      border-radius: 9999px !important;
-    }
-
-    // 矩形形状选框：根节点 8px，分支子节点 6px
-    &.is-mindmap-rect.is-mindmap-root .x6-widget-transform {
-      border-radius: 8px !important;
-    }
-    &.is-mindmap-rect:not(.is-mindmap-root) .x6-widget-transform {
-      border-radius: 6px !important;
-    }
-
-    // 纯文本形状选框
-    &.is-mindmap-none .x6-widget-transform {
-      border-radius: 4px !important;
+      .x6-widget-selection {
+        display: none !important;
+      }
     }
   }
 
-  // 编辑态中：保留蓝色选中边框，仅隐藏缩放手柄与旋转手柄，确保输入文字过程中选中效果不丢失
-  &.is-inline-editing,
-  .is-text-editing {
-    .x6-widget-transform-resize {
-      display: none !important;
+  // X6 原生连接桩 (落点 Ports)：鼠标 hover 或拖拽连线进入时展示贴合轮廓的落点 (1:1 语雀白板原生交互)
+  .x6-port {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    cursor: crosshair;
+
+    circle {
+      r: 2.8px;
+      fill: #ffffff;
+      stroke: #3b82f6;
+      stroke-width: 1.2px;
+      transition: r 0.15s ease, fill 0.15s ease;
     }
-    .x6-widget-transform-rotate {
-      display: none !important;
+
+    &:hover circle,
+    &.is-active circle {
+      r: 4px;
+      stroke: none;
+      fill: #2563eb;
     }
-    .x6-widget-selection {
-      display: none !important;
+  }
+
+  // 仅在连线拖拽感应/接触时激活展示落点桩（平时即便鼠标 hover 也严格隐蔽，保持图形边线纯净 1:1 语雀白板交互）
+  .x6-port.is-visible {
+    opacity: 1 !important;
+  }
+
+  // 脑图节点永不显示连接桩 (由脑图专用分支手柄接管)
+  .x6-node[data-shape^="speed-mindmap"] .x6-port {
+    display: none !important;
+  }
+
+  // 图片图元就地上传中 Loading 旋转动画
+  @keyframes speed-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
     }
   }
-}
 
-// X6 原生连接桩 (落点 Ports)：鼠标 hover 或拖拽连线进入时展示贴合轮廓的落点 (1:1 语雀白板原生交互)
-.x6-port {
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  cursor: crosshair;
-
-  circle {
-    r: 2.8px;
-    fill: #ffffff;
-    stroke: #3b82f6;
-    stroke-width: 1.2px;
-    transition: r 0.15s ease, fill 0.15s ease;
+  .speed-image-spinner {
+    animation: speed-spin 1s linear infinite;
+    transform-origin: center;
   }
 
-  &:hover circle,
-  &.is-active circle {
-    r: 4px;
-    stroke: none;
-    fill: #2563eb;
-  }
-}
-
-// 仅在连线拖拽感应/接触时激活展示落点桩（平时即便鼠标 hover 也严格隐蔽，保持图形边线纯净 1:1 语雀白板交互）
-.x6-port.is-visible {
-  opacity: 1 !important;
-}
-
-// 脑图节点永不显示连接桩 (由脑图专用分支手柄接管)
-.x6-node[data-shape^="speed-mindmap"] .x6-port {
-  display: none !important;
-}
-
-// 图片图元就地上传中 Loading 旋转动画
-@keyframes speed-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.speed-image-spinner {
-  animation: speed-spin 1s linear infinite;
-  transform-origin: center;
-}
-
-// 连线端点工具手柄（白圈）样式：严禁在 CSS 中添加任何 transform / transform-origin，防止覆盖 X6 SVG 矩阵定位导致飞出
-.x6-edge-tool-source-arrowhead,
-.x6-edge-tool-target-arrowhead {
-  cursor: move !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-
-  &:hover {
-    stroke: #1677ff !important;
-    stroke-width: 2.5px !important;
-    filter: drop-shadow(0 1px 3px rgba(22, 119, 255, 0.5)) !important;
-  }
-}
-
-// 连线端点拖拽进行中：隐藏两端端点引导圈手柄，展示干净的箭头尖端与吸附实心填充圆 (1:1 语雀白板交互)
-.is-dragging-arrowhead {
+  // 连线端点工具手柄（白圈）样式：严禁在 CSS 中添加任何 transform / transform-origin，防止覆盖 X6 SVG 矩阵定位导致飞出
   .x6-edge-tool-source-arrowhead,
   .x6-edge-tool-target-arrowhead {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-}
-
-// 思维导图原生内置控制手柄样式 (1:1 对标语雀 SVG 内嵌结构)
-.mindmap-native-handle {
-  position: absolute;
-  top: 12px;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-
-  &.right {
-    left: 0;
-  }
-
-  &.left {
-    right: 0;
-  }
-
-  // 折叠状态（数字徽标）：始终常驻显示！
-  &.is-collapsed {
+    cursor: move !important;
     opacity: 1 !important;
     pointer-events: auto !important;
-  }
 
-  [data-action] {
-    pointer-events: auto;
-    cursor: pointer;
-  }
-
-  .branch-anchor-dot {
-    position: absolute;
-    top: -4px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    pointer-events: none;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
-
-    .right & {
-      left: -4px;
-    }
-    .left & {
-      right: -4px;
+    &:hover {
+      stroke: #1677ff !important;
+      stroke-width: 2.5px !important;
+      filter: drop-shadow(0 1px 3px rgba(22, 119, 255, 0.5)) !important;
     }
   }
 
-  .branch-stub-line {
+  // 连线端点拖拽进行中：隐藏两端端点引导圈手柄，展示干净的箭头尖端与吸附实心填充圆 (1:1 语雀白板交互)
+  .is-dragging-arrowhead {
+    .x6-edge-tool-source-arrowhead,
+    .x6-edge-tool-target-arrowhead {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  }
+
+  // 思维导图原生内置控制手柄样式 (1:1 对标语雀 SVG 内嵌结构)
+  .mindmap-native-handle {
     position: absolute;
-    height: 3px;
-    width: 14px;
-    top: -1.5px;
+    top: 12px;
+    width: 0;
+    height: 0;
     pointer-events: none;
-    border-radius: 1.5px;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
 
     &.right {
       left: 0;
@@ -418,153 +391,191 @@
       right: 0;
     }
 
-    &.is-expanded-with-children {
-      width: 32px;
-    }
-  }
-
-  .branch-add-btn {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    top: -9px;
-    border-radius: 50%;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-
-    &.right {
-      left: 14px;
+    // 折叠状态（数字徽标）：始终常驻显示！
+    &.is-collapsed {
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
 
-    &.left {
-      right: 14px;
+    [data-action] {
+      pointer-events: auto;
+      cursor: pointer;
     }
 
-    &.is-secondary {
-      background-color: #9ca3af;
-      &.right {
-        left: 32px;
+    .branch-anchor-dot {
+      position: absolute;
+      top: -4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+
+      .right & {
+        left: -4px;
       }
+      .left & {
+        right: -4px;
+      }
+    }
+
+    .branch-stub-line {
+      position: absolute;
+      height: 3px;
+      width: 14px;
+      top: -1.5px;
+      pointer-events: none;
+      border-radius: 1.5px;
+
+      &.right {
+        left: 0;
+      }
+
       &.left {
-        right: 32px;
+        right: 0;
+      }
+
+      &.is-expanded-with-children {
+        width: 32px;
+      }
+    }
+
+    .branch-add-btn {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      top: -9px;
+      border-radius: 50%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &.right {
+        left: 14px;
+      }
+
+      &.left {
+        right: 14px;
+      }
+
+      &.is-secondary {
+        background-color: #9ca3af;
+        &.right {
+          left: 32px;
+        }
+        &.left {
+          right: 32px;
+        }
+
+        &:hover {
+          background-color: #6b7280;
+        }
       }
 
       &:hover {
-        background-color: #6b7280;
+        transform: scale(1.22);
+        filter: brightness(0.95);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
+
+      &:active {
+        transform: scale(0.95);
       }
     }
 
-    &:hover {
-      transform: scale(1.22);
-      filter: brightness(0.95);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    .branch-collapse-btn {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      top: -9px;
+      border-radius: 50%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &.right {
+        left: 10px;
+      }
+
+      &.left {
+        right: 10px;
+      }
+
+      &:hover {
+        transform: scale(1.22);
+        filter: brightness(0.92);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
     }
 
-    &:active {
-      transform: scale(0.95);
-    }
-  }
+    .branch-count-badge {
+      position: absolute;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      top: -9px;
+      border-radius: 9px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 
-  .branch-collapse-btn {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    top: -9px;
-    border-radius: 50%;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      &.right {
+        left: 10px;
+      }
 
-    &.right {
-      left: 10px;
-    }
+      &.left {
+        right: 10px;
+      }
 
-    &.left {
-      right: 10px;
-    }
+      &:hover {
+        transform: scale(1.22);
+        filter: brightness(0.92);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
 
-    &:hover {
-      transform: scale(1.22);
-      filter: brightness(0.92);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    &:active {
-      transform: scale(0.95);
-    }
-  }
-
-  .branch-count-badge {
-    position: absolute;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    top: -9px;
-    border-radius: 9px;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-
-    &.right {
-      left: 10px;
-    }
-
-    &.left {
-      right: 10px;
-    }
-
-    &:hover {
-      transform: scale(1.22);
-      filter: brightness(0.92);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    &:active {
-      transform: scale(0.95);
+      &:active {
+        transform: scale(0.95);
+      }
     }
   }
-}
 
-// 当脑图节点被选中、或者鼠标悬浮于节点上时，显示内置指示器
-.x6-node.is-mindmap-selected .mindmap-native-handle,
-.x6-node[data-shape^="speed-mindmap"]:hover .mindmap-native-handle {
-  opacity: 1;
-  pointer-events: auto;
-}
+  // 当脑图节点被选中、或者鼠标悬浮于节点上时，显示内置指示器
+  .x6-node.is-mindmap-selected .mindmap-native-handle,
+  .x6-node[data-shape^="speed-mindmap"]:hover .mindmap-native-handle {
+    opacity: 1;
+    pointer-events: auto;
+  }
 
-// 图元原生内置 contenteditable 文本样式 (0 像素抖动，1:1 对标语雀)
-.speed-node-text,
-.mindmap-node-text {
-  box-sizing: border-box;
-  outline: none;
-  word-break: break-word;
-  white-space: pre-wrap;
-  user-select: text;
-  cursor: text;
-
-  &:focus {
+  // 图元原生内置 contenteditable 文本样式 (0 像素抖动，1:1 对标语雀)
+  .speed-node-text,
+  .mindmap-node-text {
+    box-sizing: border-box;
     outline: none;
+    word-break: break-word;
+    white-space: pre-wrap;
+    user-select: text;
+    cursor: text;
+
+    &:focus {
+      outline: none;
+    }
   }
-}
-
-
-
-
-
-

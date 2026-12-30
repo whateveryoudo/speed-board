@@ -30,7 +30,7 @@
 
         <!-- 1.2 画笔/随手画 (Popover 二级面板) -->
         <a-popover :open="brushPopoverOpen" trigger="click" placement="rightTop" :align="{ offset: [10, 0] }"
-          overlay-class-name="tool-sub-capsule-popover" :arrow="false"
+          overlay-class-name="speed-board tool-sub-capsule-popover" :arrow="false"
           :overlay-inner-style="{ padding: '6px', borderRadius: '8px' }"
           @openChange="onBrushOpenChange"
           @update:open="onBrushOpenChange">
@@ -158,7 +158,7 @@
 
         <!-- 1.6 连线工具 (直线 / 曲线 / 折线) -->
         <a-popover :open="linePopoverOpen" trigger="click" placement="rightTop" :align="{ offset: [10, 0] }"
-          overlay-class-name="tool-sub-capsule-popover" :arrow="false"
+          overlay-class-name="speed-board tool-sub-capsule-popover" :arrow="false"
           :overlay-inner-style="{ padding: '6px', borderRadius: '8px' }"
           @openChange="onLineOpenChange"
           @update:open="onLineOpenChange">
