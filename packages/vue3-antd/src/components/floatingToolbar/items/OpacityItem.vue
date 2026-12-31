@@ -5,7 +5,7 @@
     placement="top"
     :arrow="false"
     :get-popup-container="getPopupContainer"
-    overlay-class-name="quick-bubble-popover plait-board-attached"
+    overlay-class-name="speed-board quick-bubble-popover plait-board-attached"
     :overlay-inner-style="{ padding: '10px 14px', borderRadius: '8px' }"
   >
     <template #content>

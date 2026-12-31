@@ -19,7 +19,7 @@
     <!-- 2. 填充颜色 -->
     <div class="setter-row">
       <span class="label">填充颜色</span>
-      <a-popover v-model:open="fillPopoverOpen" trigger="click" placement="left">
+      <a-popover v-model:open="fillPopoverOpen" trigger="click" placement="left" overlay-class-name="speed-board">
         <template #content>
           <div class="color-palette">
             <div
@@ -47,7 +47,7 @@
     <!-- 3. 边框颜色与粗细 -->
     <div class="setter-row">
       <span class="label">边框颜色</span>
-      <a-popover v-model:open="strokePopoverOpen" trigger="click" placement="left">
+      <a-popover v-model:open="strokePopoverOpen" trigger="click" placement="left" overlay-class-name="speed-board">
         <template #content>
           <div class="color-palette">
             <div

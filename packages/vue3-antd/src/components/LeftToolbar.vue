@@ -4,7 +4,7 @@
       <!-- 1. 主工具条悬浮胶囊 -->
       <div class="board-floating-capsule left-toolbar-capsule plait-board-attached" @pointerdown.stop @click.stop>
         <!-- 图标 -->
-        <a-popover :align="{ offset: [10, 0] }" :arrow="false" :open="iconPickerOpen" trigger="click"
+        <a-popover :align="{ offset: [10, 0] }" :arrow="false" :open="iconPickerOpen" trigger="click" overlay-class-name="speed-board"
           placement="rightTop" :overlay-inner-style="{ padding: '0', borderRadius: '8px' }"
           @openChange="onIconPickerOpenChange"
           @update:open="onIconPickerOpenChange">
@@ -61,7 +61,7 @@
               </a-tooltip>
 
               <!-- 2.4 线条粗细 (波浪线图标 + 粗细弹窗) -->
-              <a-popover :open="widthPopoverOpen" trigger="click" placement="right"
+              <a-popover :open="widthPopoverOpen" trigger="click" placement="right" overlay-class-name="speed-board"
                 :destroy-tooltip-on-hide="true" :arrow="false" :align="{ offset: [8, 0] }"
                 :overlay-inner-style="{ padding: '8px', borderRadius: '8px' }" @update:open="onWidthOpenChange">
                 <template #content>
@@ -86,7 +86,7 @@
               </a-popover>
 
               <!-- 2.5 颜色选择器 (圆点色块 + 调色板弹窗) -->
-              <a-popover :open="colorPopoverOpen" trigger="click" placement="right"
+              <a-popover :open="colorPopoverOpen" trigger="click" placement="right" overlay-class-name="speed-board"
                 :destroy-tooltip-on-hide="true" :arrow="false" :align="{ offset: [8, 0] }"
                 :overlay-inner-style="{ padding: '8px', borderRadius: '8px' }" @update:open="onColorOpenChange">
                 <template #content>
@@ -135,7 +135,7 @@
 
         <!-- 1.5 全量图形库选择器 (1:1 语雀白板风格 Popover) -->
         <a-popover :open="shapePickerOpen" trigger="click" placement="rightTop"
-          overlay-class-name="shape-picker-popover-overlay" :arrow="false" :align="{ offset: [10, 0] }"
+          overlay-class-name="speed-board shape-picker-popover-overlay" :arrow="false" :align="{ offset: [10, 0] }"
           :overlay-inner-style="{ padding: '0', borderRadius: '8px' }"
           @openChange="onShapeOpenChange"
           @update:open="onShapeOpenChange">

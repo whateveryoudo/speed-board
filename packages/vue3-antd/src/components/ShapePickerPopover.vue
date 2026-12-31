@@ -14,7 +14,7 @@
         </button>
 
         <!-- 更多下拉菜单 (···) 包含 Smart / UML / ER 图 -->
-        <a-dropdown :trigger="['hover', 'click']" placement="bottomRight">
+        <a-dropdown :trigger="['hover', 'click']" placement="bottomRight" overlay-class-name="speed-board">
           <button
             class="tab-btn more-btn"
             :class="{ 'is-active': isMoreTabActive }"
